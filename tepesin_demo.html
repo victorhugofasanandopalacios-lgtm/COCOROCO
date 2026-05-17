@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#1a472a">
+<title>Tepesin - Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f1f3f4;color:#202124;font-size:16px;}
+.topnav{background:#1a472a;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;}
+.topnav span{font-size:16px;color:white;font-weight:500;}
+.topnav i{color:white;font-size:20px;cursor:pointer;}
+.topnav .back{margin-right:4px;}
+.tabs{display:flex;background:white;border-bottom:1px solid #e0e0e0;position:sticky;top:56px;z-index:9;}
+.tab{flex:1;text-align:center;padding:12px 4px;font-size:13px;color:#5f6368;border-bottom:3px solid transparent;cursor:pointer;transition:color .2s;}
+.tab.on{color:#1a472a;border-bottom-color:#1a472a;font-weight:500;}
+.page{display:none;padding:16px;padding-bottom:80px;}
+.page.on{display:block;}
+.lbl{font-size:12px;color:#5f6368;margin-bottom:5px;font-weight:500;}
+.inp{border:1px solid #dadce0;border-radius:10px;padding:12px 14px;font-size:15px;color:#202124;width:100%;margin-bottom:14px;background:white;-webkit-appearance:none;}
+.inp:focus{outline:none;border-color:#1a472a;}
+.inp.ro{background:#f8f9fa;color:#1a472a;font-weight:500;}
+select.inp{background:white;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn{border:none;border-radius:12px;padding:15px;width:100%;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-top:6px;}
+.btn-g{background:#1a472a;color:white;}
+.btn-o{background:white;color:#1a472a;border:1.5px solid #1a472a;margin-top:10px;}
+.btn-b{background:#185FA5;color:white;margin-top:10px;}
+.btn:active{opacity:0.85;transform:scale(0.98);}
+.peso-section{background:white;border-radius:12px;padding:14px;margin-bottom:14px;}
+.peso-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.peso-header span{font-size:13px;color:#5f6368;}
+.peso-header strong{font-size:13px;color:#1a472a;}
+.col-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px;}
+.col-label{font-size:11px;color:#5f6368;text-align:center;font-weight:600;}
+.peso-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.pcell{border:1px solid #dadce0;border-radius:8px;padding:10px 4px;text-align:center;font-size:13px;color:#5f6368;background:white;cursor:pointer;transition:all .15s;}
+.pcell.v{color:#1a472a;font-weight:600;background:#e8f5e9;border-color:#1a472a;}
+.pcell:active{background:#f1f3f4;}
+.totrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.totcard{background:#f8f9fa;border-radius:10px;padding:12px 14px;}
+.totcard .tl{font-size:12px;color:#5f6368;margin-bottom:2px;}
+.totcard .tv{font-size:20px;font-weight:600;color:#1a472a;}
+.totcard .tv.r{color:#c62828;}
+.navbar{display:flex;justify-content:space-around;background:white;border-top:1px solid #e0e0e0;position:fixed;bottom:0;left:0;right:0;padding:8px 0 16px;z-index:10;}
+.navitem{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#5f6368;cursor:pointer;padding:4px 20px;}
+.navitem.on{color:#1a472a;}
+.navitem svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.order-item{background:white;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
+.order-item.sel{border:2px solid #1a472a;}
+.ol .og{font-size:14px;font-weight:500;color:#202124;}
+.ol .oc{font-size:12px;color:#5f6368;margin-top:2px;}
+.or{text-align:right;}
+.or .op{font-size:14px;font-weight:600;color:#1a472a;}
+.or .od{font-size:11px;color:#5f6368;margin-top:2px;}
+.searchbar{display:flex;gap:8px;margin-bottom:14px;}
+.searchbar input{flex:1;border:1px solid #dadce0;border-radius:24px;padding:10px 16px;font-size:14px;background:white;}
+.searchbar input:focus{outline:none;border-color:#1a472a;}
+.searchbar button{background:#1a472a;color:white;border:none;border-radius:24px;padding:10px 16px;font-size:14px;}
+.fab{background:#1a472a;color:white;border:none;border-radius:16px;padding:14px 22px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer;width:100%;}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;align-items:flex-end;}
+.modal-bg.on{display:flex;}
+.modal{background:white;border-radius:20px 20px 0 0;padding:20px;width:100%;}
+.modal h3{font-size:16px;font-weight:500;margin-bottom:14px;}
+.modal input{border:1px solid #dadce0;border-radius:10px;padding:12px;font-size:16px;width:100%;margin-bottom:12px;}
+.modal input:focus{outline:none;border-color:#1a472a;}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#1a472a;color:white;padding:10px 22px;border-radius:20px;font-size:14px;font-weight:500;opacity:0;transition:opacity .3s;z-index:200;white-space:nowrap;}
+.toast.on{opacity:1;}
+</style>
+</head>
+<body>
+
+<div class="topnav" id="topnav">
+  <span id="nav-title">&#9651; Tepesin — Registro de peso</span>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab on" onclick="showTab(0)">Datos</div>
+  <div class="tab" onclick="showTab(1)">Pesos</div>
+  <div class="tab" onclick="showTab(2)">Totales</div>
+</div>
+
+<!-- PAGINA 0: DATOS -->
+<div class="page on" id="p0">
+  <div class="lbl">N° Guía</div>
+  <input class="inp" id="nro-guia" type="text" placeholder="Ej: 01915" value="01915">
+  <div class="lbl">Cliente</div>
+  <input class="inp" id="cliente" type="text" placeholder="Nombre del cliente" value="VERA">
+  <div class="lbl">Producto</div>
+  <select class="inp" id="producto">
+    <option>Huevos manchados 30</option>
+    <option>Huevos manchados 15</option>
+    <option>Huevos manchados 10</option>
+  </select>
+  <div class="lbl">Observación</div>
+  <input class="inp" id="obs" type="text" placeholder="Notas opcionales...">
+  <button class="btn btn-g" onclick="showTab(1)">
+    &#8594; Siguiente: ingresar pesos
+  </button>
+</div>
+
+<!-- PAGINA 1: PESOS -->
+<div class="page" id="p1">
+  <div class="peso-section">
+    <div class="peso-header">
+      <span>Toca una celda para editar</span>
+      <strong id="count-label">0 valores</strong>
+    </div>
+    <div class="col-labels">
+      <div class="col-label">I</div>
+      <div class="col-label">II</div>
+      <div class="col-label">III</div>
+      <div class="col-label">IV</div>
+      <div class="col-label">V</div>
+    </div>
+    <div class="peso-grid" id="grid"></div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="lbl">Precio x kg (S/)</div>
+      <input class="inp" id="precio" type="number" step="0.01" value="7.20" oninput="calcTotal()">
+    </div>
+    <div>
+      <div class="lbl">Peso total (kg)</div>
+      <input class="inp ro" id="peso-total" readonly value="0.00">
+    </div>
+  </div>
+
+  <button class="btn btn-g" onclick="showTab(2)">&#8594; Ver totales</button>
+</div>
+
+<!-- PAGINA 2: TOTALES -->
+<div class="page" id="p2">
+  <div class="totrow">
+    <div class="totcard">
+      <div class="tl">Peso total</div>
+      <div class="tv" id="t-peso">0.00 kg</div>
+    </div>
+    <div class="totcard">
+      <div class="tl">S/ Total</div>
+      <div class="tv" id="t-total">S/ 0.00</div>
+    </div>
+  </div>
+  <div class="totrow">
+    <div class="totcard">
+      <div class="tl">T. Abonado</div>
+      <input class="inp" id="abonado" type="number" step="0.01" placeholder="0.00" oninput="calcSaldo()" style="margin:4px 0 0;font-size:18px;font-weight:600;color:#1a472a;border:none;padding:4px 0;background:transparent;">
+    </div>
+    <div class="totcard">
+      <div class="tl">S/ Saldo</div>
+      <div class="tv r" id="t-saldo">S/ 0.00</div>
+    </div>
+  </div>
+
+  <div style="background:white;border-radius:12px;padding:14px;margin-bottom:14px;font-size:13px;color:#5f6368;line-height:1.8;">
+    <div><strong style="color:#202124;">Guía:</strong> <span id="r-guia">—</span></div>
+    <div><strong style="color:#202124;">Cliente:</strong> <span id="r-cliente">—</span></div>
+    <div><strong style="color:#202124;">Producto:</strong> <span id="r-prod">—</span></div>
+  </div>
+
+  <button class="btn btn-g" onclick="guardar()">&#128190; Guardar orden</button>
+  <button class="btn btn-o" onclick="imprimir()">&#128438; Exportar / Imprimir</button>
+  <button class="btn btn-b" onclick="correo()">&#9993; Enviar por correo</button>
+</div>
+
+<!-- PAGINA 3: ORDENES -->
+<div class="page" id="p3" style="display:none;">
+  <div class="searchbar">
+    <input type="text" placeholder="Buscar guía o cliente..." oninput="filtrarOrdenes(this.value)">
+    <button>&#128269;</button>
+  </div>
+  <button class="fab" onclick="nuevaOrden()">&#43; Nueva orden</button>
+  <div id="lista-ordenes"></div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="navitem on" id="nav0" onclick="showScreen(0)">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+    Nueva
+  </div>
+  <div class="navitem" id="nav1" onclick="showScreen(1)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6" stroke-linecap="round"/></svg>
+    Órdenes
+  </div>
+  <div class="navitem" id="nav2" onclick="showScreen(2)">
+    <svg viewBox="0 0 24 24"><path d="M3 18l4-8 4 4 4-6 4 10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Reporte
+  </div>
+</div>
+
+<!-- MODAL EDITAR CELDA -->
+<div class="modal-bg" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <h3 id="modal-title">Ingresar peso</h3>
+    <input type="number" id="modal-input" step="0.01" min="0" placeholder="0.00">
+    <div class="modal-btns">
+      <button class="btn btn-o" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-g" onclick="saveCell()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const ROWS = 20, COLS = 5;
+const colNames = ['I','II','III','IV','V'];
+let pesos = Array(ROWS).fill(null).map(() => Array(COLS).fill(0));
+let editCell = null;
+let ordenes = [
+  {guia:'01914',orden:'91',cliente:'VERA',producto:'Manchados 30',total:'2,332.80',fecha:'13/08',saldo:'1,332.80'},
+  {guia:'01913',orden:'90',cliente:'LOPEZ',producto:'Manchados 15',total:'1,150.00',fecha:'12/08',saldo:'0.00'},
+  {guia:'01910',orden:'89',cliente:'GARCIA',producto:'Manchados 30',total:'3,010.50',fecha:'11/08',saldo:'500.00'},
+];
+
+function buildGrid(){
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const d = document.createElement('div');
+      d.className = 'pcell' + (pesos[r][c]>0?' v':'');
+      d.textContent = pesos[r][c]>0 ? pesos[r][c].toFixed(2) : '0.00';
+      d.onclick = () => openModal(r,c);
+      g.appendChild(d);
+    }
+  }
+  updateCount();
+}
+
+function openModal(r,c){
+  editCell = {r,c};
+  document.getElementById('modal-title').textContent = `Peso — fila ${r+1}, col ${colNames[c]}`;
+  document.getElementById('modal-input').value = pesos[r][c]>0 ? pesos[r][c] : '';
+  document.getElementById('modal').classList.add('on');
+  setTimeout(()=>document.getElementById('modal-input').focus(),100);
+}
+
+function closeModal(e){
+  if(!e || e.target===document.getElementById('modal'))
+    document.getElementById('modal').classList.remove('on');
+}
+
+function saveCell(){
+  if(!editCell) return;
+  const v = parseFloat(document.getElementById('modal-input').value)||0;
+  pesos[editCell.r][editCell.c] = v;
+  buildGrid();
+  calcTotal();
+  document.getElementById('modal').classList.remove('on');
+}
+
+function updateCount(){
+  const n = pesos.flat().filter(v=>v>0).length;
+  document.getElementById('count-label').textContent = n + ' valor' + (n!==1?'es':'');
+}
+
+function calcTotal(){
+  const total = pesos.flat().reduce((a,b)=>a+b,0);
+  document.getElementById('peso-total').value = total.toFixed(2);
+  const precio = parseFloat(document.getElementById('precio').value)||0;
+  const importe = total * precio;
+  document.getElementById('t-peso').textContent = total.toFixed(2) + ' kg';
+  document.getElementById('t-total').textContent = 'S/ ' + importe.toFixed(2);
+  calcSaldo();
+  updateResumen();
+}
+
+function calcSaldo(){
+  const totalEl = document.getElementById('t-total').textContent;
+  const total = parseFloat(totalEl.replace('S/ ',''))||0;
+  const abonado = parseFloat(document.getElementById('abonado').value)||0;
+  const saldo = total - abonado;
+  document.getElementById('t-saldo').textContent = 'S/ ' + saldo.toFixed(2);
+}
+
+function updateResumen(){
+  document.getElementById('r-guia').textContent = document.getElementById('nro-guia').value||'—';
+  document.getElementById('r-cliente').textContent = document.getElementById('cliente').value||'—';
+  document.getElementById('r-prod').textContent = document.getElementById('producto').value||'—';
+}
+
+function showTab(i){
+  document.querySelectorAll('.page').forEach((p,j)=>{
+    p.style.display = j===i&&j<3?'block':'none';
+    p.classList.toggle('on',j===i);
+  });
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',j===i));
+  document.getElementById('tabs').style.display = i<3?'flex':'none';
+  if(i===2) updateResumen();
+}
+
+function showScreen(s){
+  document.querySelectorAll('.navitem').forEach((n,j)=>n.classList.toggle('on',j===s));
+  if(s===0){
+    document.getElementById('tabs').style.display='flex';
+    showTab(0);
+    document.getElementById('nav-title').textContent='⬡ Tepesin — Nueva orden';
+  } else if(s===1){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+    document.getElementById('p3').style.display='block';
+    document.getElementById('tabs').style.display='none';
+    document.getElementById('nav-title').textContent='⬡ Tepesin — Órdenes';
+    renderOrdenes(ordenes);
+  } else {
+    showToast('Reporte del día — próximamente');
+  }
+}
+
+function renderOrdenes(list){
+  const el = document.getElementById('lista-ordenes');
+  el.innerHTML = list.map((o,i)=>`
+    <div class="order-item${i===0?' sel':''}">
+      <div class="ol">
+        <div class="og">Guía ${o.guia} · Orden #${o.orden}</div>
+        <div class="oc">${o.cliente} — ${o.producto}</div>
+      </div>
+      <div class="or">
+        <div class="op">S/ ${o.total}</div>
+        <div class="od">${o.fecha} · ${parseFloat(o.saldo)>0?'Saldo S/'+o.saldo:'Pagado'}</div>
+      </div>
+    </div>`).join('');
+}
+
+function filtrarOrdenes(q){
+  const f = ordenes.filter(o=>
+    o.guia.includes(q)||o.cliente.toLowerCase().includes(q.toLowerCase())
+  );
+  renderOrdenes(f);
+}
+
+function nuevaOrden(){
+  showScreen(0);
+  document.getElementById('nro-guia').value='';
+  document.getElementById('cliente').value='';
+  pesos = Array(ROWS).fill(null).map(()=>Array(COLS).fill(0));
+  buildGrid();
+  calcTotal();
+}
+
+function guardar(){
+  const guia = document.getElementById('nro-guia').value;
+  const cliente = document.getElementById('cliente').value;
+  if(!guia||!cliente){ showToast('Completa guía y cliente'); return; }
+  showToast('Orden guardada correctamente');
+}
+
+function imprimir(){ showToast('Generando Excel...'); }
+function correo(){ showToast('Abriendo correo...'); }
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),2500);
+}
+
+buildGrid();
+calcTotal();
+</script>
+</body>
+</html>
